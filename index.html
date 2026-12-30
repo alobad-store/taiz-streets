@@ -8,18 +8,41 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1c2430;font-family:sa
 #speed{bottom:30px;left:50%;transform:translateX(-50%);padding:4px 16px;text-align:center;font-size:12px}#speed b{font-size:30px;display:block}
 .btn{position:fixed;width:74px;height:74px;border-radius:50%;background:rgba(16,22,32,.55);border:2px solid #fff8;font-size:30px;display:flex;align-items:center;justify-content:center;bottom:34px;touch-action:none;direction:ltr}
 .btn.on{background:#ffd25a;color:#111}#horn{right:18px;bottom:122px;width:58px;height:58px;font-size:15px}#bl{left:18px}#br{left:106px}#bg{right:18px;background:rgba(20,130,80,.75)}#bb{right:106px;background:rgba(170,40,40,.75)}
-#top{position:fixed;top:10px;left:150px;display:flex;gap:6px;direction:rtl}#top{flex-wrap:wrap;max-width:calc(100% - 370px)}#top button{background:rgba(16,22,32,.6);color:#fff;border:1px solid #fff6;border-radius:10px;padding:8px 10px;font-size:13px}
+#top{position:fixed;top:10px;left:150px;display:flex;gap:6px;direction:rtl}#top button{background:rgba(16,22,32,.6);color:#fff;border:1px solid #fff6;border-radius:10px;padding:8px 10px;font-size:13px}
 #cr{position:fixed;bottom:4px;left:50%;transform:translateX(-50%);font-size:10px;white-space:nowrap;direction:ltr;background:#0008;padding:1px 8px;border-radius:6px}#cr a{color:#fff}
 #intro{position:fixed;inset:0;background:rgba(14,20,30,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:20px;z-index:5}#intro[hidden]{display:none}
 h1{margin:0;font-size:34px;color:#ffd25a}#start{font-size:22px;padding:12px 46px;border:0;border-radius:30px;background:#ffd25a;color:#111;font-weight:bold}
 #intro p{margin:0;max-width:520px;line-height:1.7;font-size:14px}
 @media (orientation:portrait){#top{left:10px;top:150px;flex-direction:column}#speed{bottom:122px}#cr{font-size:8px}}
+.btn,.ctl,#cr{z-index:2}#dash{z-index:1}
+.ctl{position:fixed;left:18px;bottom:28px;width:150px;height:150px;border-radius:50%;touch-action:none}.ctl[hidden],.btn[hidden],.panel[hidden],#dash[hidden],#msg[hidden]{display:none}
+#wheel{border:16px solid #20242bd9;box-shadow:0 0 0 2px #fff6}#wheel i,#dwheel i{position:absolute;left:0;right:0;top:45%;height:12px;background:#20242b}#wheel i::after,#dwheel i::after{content:"";position:absolute;left:35%;width:30%;top:-14px;height:40px;border-radius:14px;background:#2d333d}
+#joy{background:#10162080;border:2px solid #fff8;direction:ltr}#knob{position:absolute;left:47px;top:47px;width:52px;height:52px;border-radius:50%;background:#ffd25a}
+#stat{position:fixed;top:78px;right:10px;background:rgba(16,22,32,.55);border-radius:10px;padding:5px 10px;font-size:13px;display:flex;gap:8px;align-items:center}.bar{width:70px;height:7px;background:#fff3;border-radius:4px;overflow:hidden}#dmg{height:100%;width:0;background:#ff5a46}
+#msg{position:fixed;top:28%;left:50%;transform:translateX(-50%);background:#000b;color:#ffd25a;padding:10px 22px;border-radius:12px;font-size:19px;white-space:nowrap}
+#dash{position:fixed;inset:0;pointer-events:none;overflow:hidden}#dbar{position:absolute;bottom:0;left:0;right:0;height:19%;background:linear-gradient(#2a2e35,#101216);border-top:4px solid #3b414b;border-radius:40% 40% 0 0/30% 30% 0 0}
+#dwheel{position:absolute;width:250px;height:250px;border-radius:50%;border:22px solid #15181d;left:50%;margin-left:-125px;bottom:-145px}#dnum{position:absolute;bottom:22%;left:30%;font-size:13px;background:#000a;padding:2px 12px;border-radius:8px}#dnum b{font-size:22px;color:#7ee7ff}
+.panel{position:fixed;inset:0;background:rgba(14,20,30,.88);z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:9px;padding:10px;overflow:auto;touch-action:pan-y;font-size:14px}.panel h2{margin:0;color:#ffd25a}
+.panel button,#intro #gbtn2{background:#ffffff1c;color:#fff;border:1px solid #fff5;border-radius:10px;padding:8px 13px;margin:0 3px;font-size:14px}.panel button.sel{background:#ffd25a;color:#111}.panel .go{background:#2b9d63;font-size:17px;padding:9px 40px}
+.side{inset:0 0 0 auto;width:330px;background:rgba(14,20,30,.82);justify-content:flex-start}#vlist{display:grid;grid-template-columns:1fr 1fr;gap:6px}#vlist small{display:block;font-size:9px;opacity:.75}#clist button{width:30px;height:30px;border-radius:50%;padding:0}#clist button.sel{outline:3px solid #ffd25a}
 </style></head><body>
 <canvas id="map" width="200" height="200"></canvas>
 <div class="p" id="info"><b id="street">شارع جمال عبد الناصر</b><small id="castle"></small></div>
-<div id="top"><button id="cam">📷 الكاميرا / القلعة</button><button id="flip">↩ لف</button><button id="rst">⟲ البداية</button><button id="time">مغرب / نهار</button><button id="snd">🔊</button><button id="qual">الجودة: عالية</button></div>
+<div id="top"><button id="pbtn">❚❚</button><button id="cam">الكاميرا</button><button id="gbtn">الكراج</button><button id="sbtn">الإعدادات</button></div>
 <div class="p" id="speed"><b id="spd">0</b>كم/س</div>
 <div class="btn" id="bl">◀</div><div class="btn" id="br">▶</div><div class="btn" id="bg">▲</div><div class="btn" id="bb">▼</div>
-<div class="btn" id="horn">بوري</div><div id="cr">© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a> (ODbL) · Buildings: Microsoft (CDLA) · Terrain: Copernicus DEM © DLR/Airbus, EU &amp; ESA</div>
-<div id="intro"><h1>شوارع تعز</h1><p>النسخة الثانية: أصوات وجرافيكس جديد. شارع جمال عبد الناصر وقلعة القاهرة.<br>لف الجوال بالعرض. الأسهم يسار للف، و▲ بنزين و▼ بريك ورجوع.<br>زر الكاميرا يوريك القلعة، وزر بوري، وزر «مغرب / نهار» يبدّل بين المغرب والنهار. ارفع صوت الجوال.</p><p id="load">جاري تحميل تعز…</p><button id="start" hidden>ابدأ</button></div>
-<script type="module" src="game.js?v=3"></script></body></html>
+<div class="btn" id="horn">بوري</div><div id="wheel" class="ctl" hidden><i></i></div><div id="joy" class="ctl" hidden><div id="knob"></div></div>
+<div id="stat"><span id="timer">0:00</span><div class="bar"><div id="dmg"></div></div><small>الضرر</small></div><div id="msg" hidden></div>
+<div id="dash" hidden><div id="dbar"></div><div id="dwheel"><i></i></div><div id="dnum"><b id="dspd">0</b> كم/س</div></div>
+<div id="garage" class="panel side" hidden><h2>الكراج</h2><div id="vlist"></div><div id="clist"></div><button class="go" data-close>تمام</button></div>
+<div id="settings" class="panel" hidden><h2>الإعدادات</h2>
+<div>الوقت <button data-k="mode" data-v="day">نهار</button><button data-k="mode" data-v="dusk">مغرب</button><button data-k="mode" data-v="night">ليل</button></div>
+<div>الطقس <button data-k="weather" data-v="clear">صافي</button><button data-k="weather" data-v="cloud">غيم</button><button data-k="weather" data-v="fog">ضباب</button><button data-k="weather" data-v="rain">مطر</button></div>
+<div>التوجيه <button data-k="steer" data-v="arrows">أسهم</button><button data-k="steer" data-v="wheel">دركسون</button><button data-k="steer" data-v="joy">عصا</button><button data-k="steer" data-v="tilt">ميلان الجوال</button></div>
+<div>فرامل تلقائية <button data-k="auto" data-v="1">شغالة</button><button data-k="auto" data-v="0">طافية</button></div>
+<div>الجودة <button data-k="quality" data-v="0">خفيفة</button><button data-k="quality" data-v="1">متوسطة</button><button data-k="quality" data-v="2">عالية</button></div>
+<div><button id="snd">الصوت: شغال</button></div><button class="go" data-close>تمام</button></div>
+<div id="pause" class="panel" hidden><h2>وقفة</h2><button class="go" data-close>كمّل</button><button id="flip">لف للاتجاه الثاني</button><button id="rst">من البداية</button></div>
+<div id="cr">© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a> (ODbL) · Buildings: Microsoft (CDLA) · Terrain: Copernicus DEM © DLR/Airbus, EU &amp; ESA</div>
+<div id="intro"><h1>شوارع تعز</h1><p>النسخة الثالثة: ٨ مركبات وكراج، سيارات وناس تتحرك، أصوات حقيقية، مطر وضباب وليل.<br>لف الجوال بالعرض وارفع الصوت.</p><p id="load">جاري تحميل تعز…</p><button id="start" hidden>ابدأ</button><button id="gbtn2">اختر مركبتك من الكراج</button></div>
+<script type="module" src="game.js?v=4"></script></body></html>
